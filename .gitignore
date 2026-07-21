@@ -41,3 +41,4 @@ test_laddersym_batched.py
 inference_error_batched.py
 **/file_paths_cache.json
 .cache/laddersym/
+artifacts/

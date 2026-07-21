@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LadderSym Piano</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">REAL-AUDIO ERROR DETECTION</p>
+        <h1>LadderSym Piano</h1>
+        <p class="lede">Play the melody. Your synth’s waveform—not its MIDI—is sent to LadderSym.</p>
+      </div>
+      <div id="modelBadge" class="badge">Connecting…</div>
+    </header>
+
+    <section class="panel transport">
+      <div>
+        <h2 id="pieceTitle">Loading score…</h2>
+        <p id="instruction">Computer keys A–K or any Web MIDI keyboard.</p>
+      </div>
+      <div class="controls">
+        <label class="source">
+          Piece
+          <select id="pieceSelect" aria-label="Choose a piece"></select>
+        </label>
+        <label class="source">
+          Input
+          <select id="inputMode">
+            <option value="synth">Browser piano audio</option>
+            <option value="mic">Microphone / audio interface</option>
+          </select>
+        </label>
+        <label class="guide-toggle">
+          <input id="guidePlayback" type="checkbox" checked>
+          Play reference
+        </label>
+        <label id="adaptiveTempoLabel" class="guide-toggle">
+          <input id="adaptiveTempo" type="checkbox">
+          Adaptive tempo (experimental)
+        </label>
+        <label class="guide-toggle" title="Keep enabled with speakers; disable with headphones for the lowest microphone latency.">
+          <input id="echoCancellation" type="checkbox" checked>
+          Mic echo cancel
+        </label>
+        <button id="midiButton" class="secondary">Connect MIDI</button>
+        <button id="startButton">Start</button>
+        <button id="stopButton" class="secondary" disabled>Stop</button>
+      </div>
+    </section>
+
+    <section class="panel score-panel">
+      <div class="score-head">
+        <div id="status">Ready</div>
+        <div class="legend">
+          <span class="played">Played</span>
+          <span class="correct">Correct</span>
+          <span class="missed">Missed</span>
+          <span class="extra">Extra</span>
+        </div>
+      </div>
+      <canvas id="score" width="1200" height="330" aria-label="Piano-roll score"></canvas>
+    </section>
+
+    <section class="panel keyboard-panel">
+      <div id="keyboard" class="keyboard" aria-label="Playable piano keyboard"></div>
+      <p class="hint">A W S E D F T G Y H U J K · Space starts/stops</p>
+    </section>
+
+    <section class="stats">
+      <div><strong id="elapsed">0.0</strong><span>seconds</span></div>
+      <div><strong id="correctCount">0</strong><span>correct</span></div>
+      <div><strong id="missedCount">0</strong><span>missed</span></div>
+      <div><strong id="extraCount">0</strong><span>extra</span></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

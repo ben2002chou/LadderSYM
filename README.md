@@ -108,6 +108,22 @@ python laddersym_test_inference.py \
   hydra/job_logging=disabled
 ```
 
+## Live Piano Practice App
+
+The optional browser app accepts real microphone or browser-synth audio and
+shows LadderSym correct, missed, and extra notes during a short practice piece.
+It includes selectable scores, Web MIDI control, reference playback, bounded
+take capture, cached low-latency decoding, and score/audio consistency checks.
+
+```bash
+python -m laddersym_piano_game.server
+```
+
+Open <http://127.0.0.1:8799>. See the
+[live app guide](laddersym_piano_game/README.md) for checkpoint setup, remote
+GPU tunneling, latency controls, privacy, architecture, validation, and
+troubleshooting.
+
 ## Interpreting Outputs
 
 The output MIDI contains three semantic tracks:
