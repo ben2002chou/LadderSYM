@@ -117,6 +117,38 @@ The output MIDI contains three semantic tracks:
 - Track 3: Correct notes
 - Example output path: `<piece_dir>/laddersym_output.mid`
 
+## Demo Data and Visualization
+
+This release includes a small anonymized real-audio example in `examples/anonymized_twinkle/`.
+
+Render the precomputed LadderSYM output as a falling-note piano video:
+
+```bash
+python visualization/render_falling_piano_video.py \
+  --laddersym-output-midi examples/anonymized_twinkle/laddersym_output.mid \
+  --audio examples/anonymized_twinkle/mistake.wav \
+  --output examples/anonymized_twinkle/twinkle_falling_piano.mp4 \
+  --title "Twinkle, Twinkle, Little Star"
+```
+
+Regenerate `laddersym_output.mid` from the included audio and score prompt:
+
+```bash
+python laddersym_test_inference.py \
+  --config-dir=config \
+  --config-name=config_maestro_prompted \
+  model=laddersym_MT3Net \
+  path=pretrained/laddersym/checkpoints/maestro/prompted/model.ckpt \
+  mistake_file=examples/anonymized_twinkle/mistake.wav \
+  score_file=examples/anonymized_twinkle/score.wav \
+  prompt_file=examples/anonymized_twinkle/score.mid \
+  output_dir=examples/anonymized_twinkle \
+  output_mid_name=laddersym_output.mid \
+  hydra/job_logging=disabled
+```
+
+The renderer requires `ffmpeg` in addition to the Python dependencies from `requirements.txt`. See `visualization/render_falling_piano_video.md` for the full usage notes.
+
 ## Data and Checkpoints
 
 - Datasets: [CocoChorales-E](https://huggingface.co/datasets/ben2002chou/CocoChorales-E), [MAESTRO-E](https://huggingface.co/datasets/ben2002chou/MAESTRO-E)

@@ -9,6 +9,7 @@ pretrained/
 outputs/
 egs/
 plots/
+examples/**/*.mp4
 test_*_mt3*_t_test.py
 .ipynb_checkpoints/
 wandb/
