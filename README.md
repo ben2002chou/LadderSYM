@@ -132,10 +132,16 @@ source .env.laddersym
 
 Checkpoint variants:
 
-| Dataset | Prompted | Unprompted |
-| --- | --- | --- |
-| CocoChorales-E | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/cocochorales/prompted/model.ckpt) | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/cocochorales/unprompted/model.ckpt) |
-| MAESTRO-E | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/maestro/prompted/model.ckpt) | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/maestro/unprompted/model.ckpt) |
+| Dataset | Prompted | Unprompted | Robust piano |
+| --- | --- | --- | --- |
+| CocoChorales-E | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/cocochorales/prompted/model.ckpt) | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/cocochorales/unprompted/model.ckpt) | — |
+| MAESTRO-E | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/maestro/prompted/model.ckpt) | [model.ckpt](https://huggingface.co/ben2002chou/laddersym-checkpoints/blob/main/checkpoints/maestro/unprompted/model.ckpt) | [model and details](https://huggingface.co/ben2002chou/laddersym-checkpoints/tree/main/variants/maestro-prompted-robust-piano-v3) |
+
+The optional MAESTRO-E robust-piano checkpoint starts from the official
+prompted weights and is fine-tuned on expanded multi-piano synthetic data with
+original-example replay. It is intended for stronger piano-timbre robustness;
+the original checkpoint remains the reference for reproducing published
+official results.
 
 Advanced setup options:
 
